@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ABDUNISO | Experience Intelligent Operations</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg-color-1: #0f172a;
+        --bg-color-2: #1e293b;
+        --accent-1: #34d399;
+        --accent-2: #60a5fa;
+        --accent-3: #fbbf24;
+        --text-main: #f8fafc;
+        --text-subtle: rgba(248, 250, 252, 0.78);
+        --shadow-strong: 0 20px 50px rgba(15, 23, 42, 0.45);
+        --shadow-soft: 0 10px 20px rgba(15, 23, 42, 0.25);
+        --particle-size: 10px;
+        --transition-base: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        background: radial-gradient(
+          120% 120% at 50% 20%,
+          rgba(52, 211, 153, 0.18),
+          transparent 60%
+        ),
+          radial-gradient(
+            140% 120% at 20% 80%,
+            rgba(96, 165, 250, 0.2),
+            transparent 60%
+          ),
+          linear-gradient(135deg, var(--bg-color-1), var(--bg-color-2));
+        color: var(--text-main);
+        min-height: 100vh;
+        overflow-x: hidden;
+        position: relative;
+        transition: background 1.5s linear;
+        animation: backgroundShift 12s ease-in-out infinite alternate;
+      }
+
+      @keyframes backgroundShift {
+        0% {
+          background-position: 0% 0%, 0% 0%, 0% 0%;
+        }
+        50% {
+          background-position: 30% 20%, 50% 30%, 50% 50%;
+        }
+        100% {
+          background-position: 70% 50%, 80% 60%, 100% 100%;
+        }
+      }
+
+      main {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 88px 24px 64px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .curtain {
+        position: fixed;
+        inset: 0;
+        background: linear-gradient(150deg, #020617, #0f172a);
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-main);
+        font-size: clamp(18px, 5vw, 24px);
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        font-weight: 600;
+        pointer-events: none;
+        animation: curtainSlide 1.6s 0.35s forwards var(--transition-base);
+      }
+
+      @keyframes curtainSlide {
+        0% {
+          transform: translateY(0);
+          opacity: 1;
+        }
+        70% {
+          transform: translateY(-100%);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-100%);
+          opacity: 0;
+        }
+      }
+
+      .floating-layer,
+      .floating-icons {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 1;
+      }
+
+      .floating-particle {
+        position: absolute;
+        width: var(--particle-size);
+        height: var(--particle-size);
+        border-radius: 50%;
+        background: rgba(248, 250, 252, 0.18);
+        box-shadow: 0 0 12px rgba(148, 163, 184, 0.25);
+        animation: floatParticle linear infinite;
+      }
+
+      .floating-icon {
+        position: absolute;
+        font-size: clamp(18px, 4vw, 28px);
+        opacity: 0.7;
+        animation: floatIcon ease-in-out infinite;
+        filter: drop-shadow(0 0 12px rgba(15, 23, 42, 0.3));
+      }
+
+      @keyframes floatParticle {
+        0% {
+          transform: translate3d(var(--start-x), 120%, 0) scale(0.8);
+          opacity: 0;
+        }
+        12% {
+          opacity: 0.8;
+        }
+        88% {
+          opacity: 0.8;
+        }
+        100% {
+          transform: translate3d(var(--end-x), -20%, 0) scale(1.1);
+          opacity: 0;
+        }
+      }
+
+      @keyframes floatIcon {
+        0%,
+        100% {
+          transform: translate3d(var(--start-x), var(--start-y), 0) rotate(0deg)
+            scale(1);
+        }
+        50% {
+          transform: translate3d(var(--end-x), var(--end-y), 0) rotate(6deg)
+            scale(1.1);
+        }
+      }
+
+      .hero {
+        position: relative;
+        z-index: 2;
+        max-width: 520px;
+        text-align: left;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        width: 100%;
+        border-radius: 28px;
+        background: rgba(15, 23, 42, 0.45);
+        backdrop-filter: blur(18px);
+        padding: 44px clamp(24px, 6vw, 48px);
+        box-shadow: var(--shadow-strong);
+        transform: translateY(18px);
+        opacity: 0;
+        animation: cardAppear 1.2s 0.8s forwards ease;
+      }
+
+      @keyframes cardAppear {
+        0% {
+          transform: translateY(18px) scale(0.98);
+          opacity: 0;
+        }
+        60% {
+          transform: translateY(-8px) scale(1.01);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .logo__symbol {
+        width: 48px;
+        height: 48px;
+        border-radius: 16px;
+        background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        color: #0f172a;
+        box-shadow: var(--shadow-soft);
+        animation: logoPulse 4s ease-in-out infinite;
+      }
+
+      @keyframes logoPulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05) rotate(-3deg);
+        }
+      }
+
+      .logo__name {
+        text-transform: uppercase;
+        font-size: 14px;
+        letter-spacing: 0.2em;
+        color: var(--text-subtle);
+      }
+
+      .hero__heading {
+        font-size: clamp(28px, 8vw, 44px);
+        line-height: 1.2;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        position: relative;
+      }
+
+      .hero__line {
+        opacity: 0;
+        transform: translateY(18px);
+        filter: drop-shadow(0 10px 25px rgba(15, 23, 42, 0.45));
+      }
+
+      .hero__line span {
+        position: relative;
+        display: inline-block;
+      }
+
+      .hero__line .cursor {
+        display: inline-block;
+        width: 3px;
+        height: 1em;
+        background: var(--accent-1);
+        margin-left: 6px;
+        animation: blink 1s step-end infinite;
+      }
+
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0;
+        }
+      }
+
+      .hero__line.is-visible {
+        animation: lineReveal 0.85s forwards var(--transition-base);
+      }
+
+      @keyframes lineReveal {
+        0% {
+          opacity: 0;
+          transform: translateY(18px) scale(0.98);
+        }
+        70% {
+          opacity: 1;
+          transform: translateY(-6px) scale(1.02);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .hero__description {
+        margin: 0;
+        color: var(--text-subtle);
+        line-height: 1.65;
+        font-size: clamp(16px, 4.2vw, 18px);
+        opacity: 0;
+        transform: translateY(18px);
+        animation: lineReveal 0.95s 1.1s forwards var(--transition-base);
+      }
+
+      .cta-group {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        width: 100%;
+        margin-top: 12px;
+      }
+
+      .cta-button {
+        position: relative;
+        padding: 16px 24px;
+        border-radius: 18px;
+        border: 0;
+        font-size: 16px;
+        font-weight: 600;
+        color: #0f172a;
+        background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+        box-shadow: var(--shadow-soft);
+        cursor: pointer;
+        overflow: hidden;
+        transform: translateY(18px) scale(0.96);
+        opacity: 0;
+        transition: transform 0.35s var(--transition-base),
+          box-shadow 0.35s var(--transition-base);
+      }
+
+      .cta-button.secondary {
+        background: rgba(248, 250, 252, 0.14);
+        color: var(--text-main);
+        border: 1px solid rgba(248, 250, 252, 0.12);
+      }
+
+      .cta-button.is-visible {
+        animation: ctaReveal 0.9s forwards var(--transition-base);
+      }
+
+      @keyframes ctaReveal {
+        0% {
+          opacity: 0;
+          transform: translateY(18px) scale(0.94);
+        }
+        70% {
+          opacity: 1;
+          transform: translateY(-4px) scale(1.02);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .cta-button::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          circle at var(--ripple-x) var(--ripple-y),
+          rgba(255, 255, 255, 0.35),
+          transparent 45%
+        );
+        opacity: 0;
+        transform: scale(0.85);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+
+      .cta-button.is-pressed::after {
+        opacity: 1;
+        transform: scale(2.4);
+      }
+
+      .cta-button:active {
+        transform: scale(0.95);
+      }
+
+      .cta-button:hover,
+      .cta-button:focus-visible {
+        transform: translateY(-1px) scale(1.02);
+        box-shadow: 0 18px 35px rgba(15, 23, 42, 0.4);
+      }
+
+      .cta-button:focus-visible {
+        outline: 2px solid rgba(248, 250, 252, 0.8);
+        outline-offset: 2px;
+      }
+
+      .language-switcher {
+        position: absolute;
+        top: 18px;
+        right: 18px;
+        display: flex;
+        gap: 12px;
+        z-index: 3;
+      }
+
+      .language-option {
+        position: relative;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        border: 1px solid rgba(248, 250, 252, 0.14);
+        background: rgba(15, 23, 42, 0.52);
+        color: var(--text-main);
+        display: grid;
+        place-items: center;
+        font-size: 18px;
+        box-shadow: var(--shadow-soft);
+        transition: transform 0.4s var(--transition-base),
+          box-shadow 0.4s var(--transition-base);
+      }
+
+      .language-option:active {
+        transform: scale(0.92);
+      }
+
+      .language-option.is-active {
+        border-color: rgba(52, 211, 153, 0.7);
+        box-shadow: 0 10px 20px rgba(52, 211, 153, 0.35);
+      }
+
+      .language-option .tooltip {
+        position: absolute;
+        bottom: -38px;
+        left: 50%;
+        transform: translateX(-50%) translateY(8px);
+        background: rgba(15, 23, 42, 0.92);
+        color: var(--text-main);
+        padding: 6px 10px;
+        border-radius: 10px;
+        white-space: nowrap;
+        font-size: 12px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease, transform 0.3s ease;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.4);
+      }
+
+      .language-option.show-tooltip .tooltip {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      .language-option.glow {
+        animation: languageGlow 0.6s forwards;
+      }
+
+      @keyframes languageGlow {
+        0% {
+          transform: scale(1);
+          box-shadow: var(--shadow-soft);
+        }
+        50% {
+          transform: scale(1.15) rotate(-6deg);
+          box-shadow: 0 14px 34px rgba(96, 165, 250, 0.45);
+        }
+        100% {
+          transform: scale(1.02);
+          box-shadow: 0 10px 24px rgba(96, 165, 250, 0.3);
+        }
+      }
+
+      .microbadge {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: rgba(248, 250, 252, 0.65);
+      }
+
+      .microbadge::before {
+        content: "⚡";
+        animation: floatMicro 3.5s ease-in-out infinite;
+      }
+
+      @keyframes floatMicro {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-4px);
+        }
+      }
+
+      .touch-trail {
+        position: absolute;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(96, 165, 250, 0.7),
+          rgba(96, 165, 250, 0)
+        );
+        pointer-events: none;
+        opacity: 0.75;
+        transform: translate(-50%, -50%);
+        transition: transform 0.6s ease, opacity 0.6s ease;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+
+      @media (min-width: 720px) {
+        main {
+          padding: 120px 32px 96px;
+        }
+
+        .cta-group {
+          flex-direction: row;
+          justify-content: flex-start;
+        }
+
+        .cta-button {
+          flex: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Curtain overlay that reveals content -->
+    <div class="curtain">Welcome to ABDUNISO</div>
+
+    <!-- Floating background layers -->
+    <div class="floating-layer" aria-hidden="true"></div>
+    <div class="floating-icons" aria-hidden="true"></div>
+
+    <!-- Language switcher with animated feedback -->
+    <nav class="language-switcher" aria-label="Language selection">
+      <button class="language-option is-active" data-lang="en">
+        🇬🇧
+        <span class="tooltip">English</span>
+      </button>
+      <button class="language-option" data-lang="ar">
+        🇸🇦
+        <span class="tooltip">العربية</span>
+      </button>
+      <button class="language-option" data-lang="fr">
+        🇫🇷
+        <span class="tooltip">Français</span>
+      </button>
+    </nav>
+
+    <main>
+      <!-- Touch trail element -->
+      <div class="touch-trail" hidden></div>
+
+      <section class="hero" aria-labelledby="abduniso-hero">
+        <div class="logo">
+          <div class="logo__symbol">A</div>
+          <span class="logo__name">abduniso</span>
+        </div>
+
+        <span class="microbadge">Intelligent Ops Platform</span>
+
+        <h1 class="hero__heading" id="abduniso-hero">
+          <span class="hero__line" data-line="Orchestrate smarter workflows."></span>
+          <span class="hero__line" data-line="Unlock adaptive decisioning."></span>
+          <span class="hero__line" data-line="Deliver remarkable experiences."></span>
+        </h1>
+
+        <p class="hero__description">
+          ABDUNISO unifies automation, AI insights, and human intuition into one
+          mobile-perfect hub. Seamlessly coordinate operations, anticipate
+          shifts, and activate responsive journeys for every stakeholder.
+        </p>
+
+        <div class="cta-group">
+          <button class="cta-button primary" type="button">
+            Start Intelligent Trial
+          </button>
+          <button class="cta-button secondary" type="button">
+            Explore Capabilities
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      const heroLines = Array.from(document.querySelectorAll(".hero__line"));
+      const buttons = Array.from(document.querySelectorAll(".cta-button"));
+      const floatingLayer = document.querySelector(".floating-layer");
+      const floatingIconsLayer = document.querySelector(".floating-icons");
+      const languageOptions = Array.from(
+        document.querySelectorAll(".language-option")
+      );
+      const touchTrail = document.querySelector(".touch-trail");
+
+      const linesToType = heroLines.map((line) => line.dataset.line);
+      const lineDelay = 500;
+      const typingDelay = 45;
+
+      const floatingSymbols = ["✨", "🌿", "🛰️", "🪄", "💡", "🧠", "⚙️", "🔮"];
+
+      function typeLine(lineElement, text, index = 0) {
+        if (!lineElement) return;
+        const cursor = document.createElement("span");
+        cursor.className = "cursor";
+
+        lineElement.textContent = "";
+        lineElement.appendChild(cursor);
+
+        const interval = setInterval(() => {
+          if (index >= text.length) {
+            clearInterval(interval);
+            cursor.remove();
+            return;
+          }
+
+          const charSpan = document.createElement("span");
+          charSpan.textContent = text[index];
+          charSpan.style.opacity = "0";
+          charSpan.style.transform = "translateY(8px)";
+
+          lineElement.insertBefore(charSpan, cursor);
+
+          requestAnimationFrame(() => {
+            charSpan.style.transition =
+              "transform 0.4s var(--transition-base), opacity 0.4s ease";
+            charSpan.style.opacity = "1";
+            charSpan.style.transform = "translateY(0)";
+          });
+
+          index += 1;
+        }, typingDelay);
+      }
+
+      function animateHeroLines() {
+        heroLines.forEach((line, index) => {
+          const delay = index * lineDelay;
+          setTimeout(() => {
+            line.classList.add("is-visible");
+            typeLine(line, linesToType[index]);
+          }, delay);
+        });
+      }
+
+      function animateButtons() {
+        buttons.forEach((button, index) => {
+          const delay = 1400 + index * 250;
+          setTimeout(() => {
+            button.classList.add("is-visible");
+          }, delay);
+        });
+      }
+
+      function spawnParticles() {
+        if (prefersReducedMotion) return;
+        const count = window.innerWidth < 480 ? 16 : 26;
+        Array.from({ length: count }).forEach(() => {
+          const particle = document.createElement("span");
+          particle.className = "floating-particle";
+          particle.style.left = `${Math.random() * 100}%`;
+          particle.style.setProperty(
+            "--start-x",
+            `${(Math.random() - 0.5) * 60}%`
+          );
+          particle.style.setProperty(
+            "--end-x",
+            `${(Math.random() - 0.5) * 60}%`
+          );
+          const duration = 8 + Math.random() * 10;
+          const delay = Math.random() * -duration;
+          particle.style.animationDuration = `${duration}s`;
+          particle.style.animationDelay = `${delay}s`;
+          floatingLayer.appendChild(particle);
+        });
+      }
+
+      function spawnFloatingIcons() {
+        if (prefersReducedMotion) return;
+        const count = window.innerWidth < 480 ? 5 : 8;
+        Array.from({ length: count }).forEach(() => {
+          const icon = document.createElement("span");
+          icon.className = "floating-icon";
+          icon.textContent =
+            floatingSymbols[Math.floor(Math.random() * floatingSymbols.length)];
+          icon.style.left = `${Math.random() * 100}%`;
+          icon.style.top = `${Math.random() * 100}%`;
+          icon.style.setProperty(
+            "--start-x",
+            `${(Math.random() - 0.5) * 10}px`
+          );
+          icon.style.setProperty(
+            "--end-x",
+            `${(Math.random() - 0.5) * 28}px`
+          );
+          icon.style.setProperty(
+            "--start-y",
+            `${(Math.random() - 0.5) * 20}px`
+          );
+          icon.style.setProperty(
+            "--end-y",
+            `${(Math.random() - 0.5) * 34}px`
+          );
+          const duration = 6 + Math.random() * 6;
+          const delay = Math.random() * -duration;
+          icon.style.animationDuration = `${duration}s`;
+          icon.style.animationDelay = `${delay}s`;
+          floatingIconsLayer.appendChild(icon);
+        });
+      }
+
+      function registerButtonInteractions() {
+        buttons.forEach((button) => {
+          function createRipple(event) {
+            const rect = button.getBoundingClientRect();
+            const x = ((event.clientX || event.touches?.[0]?.clientX) - rect.left) / rect.width;
+            const y = ((event.clientY || event.touches?.[0]?.clientY) - rect.top) / rect.height;
+            button.style.setProperty("--ripple-x", `${x * 100}%`);
+            button.style.setProperty("--ripple-y", `${y * 100}%`);
+            button.classList.add("is-pressed");
+            setTimeout(() => button.classList.remove("is-pressed"), 420);
+            if (navigator.vibrate) {
+              navigator.vibrate(12);
+            }
+          }
+
+          button.addEventListener("pointerdown", createRipple);
+        });
+      }
+
+      function registerLanguageSwitcher() {
+        languageOptions.forEach((option) => {
+          option.addEventListener("pointerdown", () => {
+            languageOptions.forEach((btn) => btn.classList.remove("is-active"));
+            option.classList.add("is-active");
+            option.classList.add("glow", "show-tooltip");
+            setTimeout(() => option.classList.remove("glow"), 600);
+            setTimeout(() => option.classList.remove("show-tooltip"), 1800);
+            if (navigator.vibrate) {
+              navigator.vibrate([10, 35, 20]);
+            }
+          });
+        });
+      }
+
+      function initTouchTrail() {
+        if (prefersReducedMotion) {
+          touchTrail.remove();
+          return;
+        }
+
+        const activateTrail = (x, y) => {
+          touchTrail.hidden = false;
+          touchTrail.style.left = `${x}px`;
+          touchTrail.style.top = `${y}px`;
+          requestAnimationFrame(() => {
+            touchTrail.style.transform = "translate(-50%, -50%) scale(2.4)";
+            touchTrail.style.opacity = "0";
+          });
+          setTimeout(() => {
+            touchTrail.style.opacity = "0.75";
+            touchTrail.style.transform = "translate(-50%, -50%) scale(1)";
+            touchTrail.hidden = true;
+          }, 420);
+        };
+
+        window.addEventListener("pointerdown", (event) => {
+          const { clientX, clientY } = event;
+          activateTrail(clientX, clientY);
+        });
+      }
+
+      function initSequentialAnimations() {
+        animateHeroLines();
+        animateButtons();
+      }
+
+      window.addEventListener("load", () => {
+        spawnParticles();
+        spawnFloatingIcons();
+        initSequentialAnimations();
+        registerButtonInteractions();
+        registerLanguageSwitcher();
+        initTouchTrail();
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible" && !prefersReducedMotion) {
+          const icons = document.querySelectorAll(".floating-icon");
+          icons.forEach((icon) => {
+            icon.style.animationPlayState = "running";
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
+
